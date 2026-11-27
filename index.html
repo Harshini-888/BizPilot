@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="BizPilot helps small businesses organize sales, expenses, inventory and invoices in one simple workspace.">
+  <title>BizPilot — Run your business with clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="authView" class="auth-shell hidden">
+    <div class="auth-brand">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>bizpilot<span class="brand-dot">.</span></span></a>
+      <div class="auth-copy">
+        <span class="eyebrow">YOUR BUSINESS, IN CONTROL</span>
+        <h1>Make room for<br><span>better business.</span></h1>
+        <p>Keep your daily operations organized — from inventory and expenses to orders and invoices.</p>
+        <div class="auth-proof"><span class="proof-icon">✓</span> Your own private workspace <span class="proof-sep">·</span> Cloud sync when connected</div>
+      </div>
+      <div class="auth-bottom">Simple tools for the people building something real.</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="mobile-brand"><span class="brand-mark">B</span> bizpilot<span class="brand-dot">.</span></div>
+        <div class="auth-heading"><span class="eyebrow">WELCOME TO BIZPILOT</span><h2 id="authTitle">Create your workspace</h2><p id="authSubtitle">Start with your email. Your business records stay tied to your account.</p></div>
+        <form id="authForm" class="form-stack">
+          <label>Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label>Password<input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <label id="confirmWrap">Confirm password<input id="authConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again"></label>
+          <button id="authSubmit" class="btn btn-primary btn-wide" type="submit">Create account <span>→</span></button>
+        </form>
+        <button id="forgotBtn" class="text-button hidden" type="button">Forgot password?</button>
+        <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button id="authSwitch" class="text-button" type="button">Sign in</button></p>
+        <div class="privacy-note"><span>🔒</span><span>BizPilot never asks for your bank password, card PIN or OTP. Use a unique password and sign out on shared devices.</span></div>
+        <button id="backDemo" class="btn btn-quiet btn-wide" type="button">← Back to demo</button>
+        <p class="auth-legal">By continuing, you agree to use BizPilot responsibly. Read the <a href="privacy.html" target="_blank">privacy information</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="welcomeView" class="welcome-shell hidden">
+    <div class="welcome-card">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>bizpilot<span class="brand-dot">.</span></span></a>
+      <span class="eyebrow">A CLEARER WAY TO WORK</span>
+      <h1>Run your business.<br><span>Not your spreadsheets.</span></h1>
+      <p class="welcome-lead">A practical workspace for the everyday details that keep a small business moving.</p>
+      <div class="welcome-features">
+        <div><span class="feature-icon">↗</span><b>See the numbers</b><small>Revenue, expenses and estimated profit at a glance.</small></div>
+        <div><span class="feature-icon">▦</span><b>Stay in stock</b><small>Track products and spot low inventory early.</small></div>
+        <div><span class="feature-icon">▤</span><b>Keep orders moving</b><small>Record sales and prepare clean invoices.</small></div>
+      </div>
+      <div class="welcome-actions"><button id="tryDemo" class="btn btn-primary">Explore sample workspace <span>→</span></button><button id="goAuth" class="btn btn-outline">Create account / Sign in</button></div>
+      <p class="welcome-foot">Demo data is sample information stored in this browser. Create an account and connect Supabase to save your own records to your private cloud workspace.</p>
+    </div>
+    <div class="welcome-side"><div class="side-orbit orbit-a"></div><div class="side-orbit orbit-b"></div><div class="side-glass"><div class="side-top"><span>BUSINESS SNAPSHOT</span><span class="live-dot">● SAMPLE</span></div><div class="side-total">₹ 84,650 <small>+12.8%</small></div><div class="side-caption">Monthly sales overview</div><div class="mini-bars"><i style="height:36%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:67%"></i><i style="height:56%"></i><i style="height:78%"></i><i style="height:94%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:83%"></i><i style="height:91%"></i><i style="height:100%"></i></div><div class="side-bottom"><span>Orders completed</span><b>126</b></div><div class="side-bottom"><span>Inventory items</span><b>48</b></div></div></div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#"><span class="brand-mark">B</span><span>bizpilot<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="orders"><span>↗</span> Orders <em id="navOrders">0</em></button>
+        <button class="nav-item" data-page="inventory"><span>▦</span> Inventory</button>
+        <button class="nav-item" data-page="expenses"><span>↘</span> Expenses</button>
+        <button class="nav-item" data-page="invoices"><span>▤</span> Invoices</button>
+        <button class="nav-item" data-page="reports"><span>◷</span> Reports</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-help"><div class="help-icon">✦</div><b>Small steps. Strong business.</b><p>Keep your records up to date to make better day-to-day decisions.</p><button id="helpBtn" class="help-link">How BizPilot works ↗</button></div>
+      <div class="sidebar-user"><div class="avatar" id="userAvatar">D</div><div class="user-meta"><b id="userName">Demo workspace</b><small id="userMode">Sample data</small></div><button id="accountMenu" class="more-button" title="Account options">•••</button></div>
+      <div id="accountDropdown" class="account-dropdown hidden"><button id="exportAllBtn">Download my data</button><button id="privacyBtn">Privacy information</button><button id="signOutBtn">Exit workspace</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div><div class="top-actions"><span id="saveStatus" class="save-status"><i></i> Demo mode</span><button id="topNewOrder" class="btn btn-primary btn-small">＋ New order</button></div></header>
+      <div class="content-wrap">
+        <section id="demoBanner" class="demo-banner"><span class="demo-pill">DEMO</span><span>You're viewing sample data. <b>Create an account</b> to keep your own business records in a private cloud workspace.</span><button id="bannerSignup">Set up workspace →</button></section>
+
+        <section id="page-overview" class="page active">
+          <div class="page-heading"><div><span class="eyebrow">YOUR BUSINESS AT A GLANCE</span><h1>Good to see you.</h1><p>Here's what's happening in your business today.</p></div><div class="date-chip" id="todayLabel"></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total sales</span><span class="metric-icon mint">↗</span></div><strong id="metricSales">₹0</strong><small>From completed orders</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Expenses</span><span class="metric-icon coral">↘</span></div><strong id="metricExpenses">₹0</strong><small>Recorded business costs</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Estimated profit</span><span class="metric-icon violet">◈</span></div><strong id="metricProfit">₹0</strong><small>Sales minus recorded expenses</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Open orders</span><span class="metric-icon amber">▤</span></div><strong id="metricOpen">0</strong><small>Pending orders to follow up</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel sales-panel"><div class="panel-heading"><div><h3>Sales activity</h3><p>Completed order value by month</p></div><span class="panel-tag">This year</span></div><div id="salesChart" class="chart-area"></div><div class="chart-legend"><span><i></i> Completed sales</span><small id="chartNote">Based on your recorded orders</small></div></article>
+            <article class="panel stock-panel"><div class="panel-heading"><div><h3>Stock watch</h3><p>Items that may need attention</p></div><button class="link-button" data-goto="inventory">View all →</button></div><div id="lowStockList" class="compact-list"></div></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent orders</h3><p>Your latest business activity</p></div><button class="link-button" data-goto="orders">All orders →</button></div><div id="recentOrders"></div></article>
+        </section>
+
+        <section id="page-orders" class="page">
+          <div class="page-heading"><div><span class="eyebrow">SALES MANAGEMENT</span><h1>Orders</h1><p>Record sales, track fulfilment and keep customers informed.</p></div><button class="btn btn-primary" id="addOrderBtn">＋ Add order</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="orderSearch" placeholder="Search customer or order..." aria-label="Search orders"></div><select id="orderFilter"><option value="all">All statuses</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div>
+          <div class="panel table-panel"><div id="ordersTable"></div></div>
+        </section>
+
+        <section id="page-inventory" class="page">
+          <div class="page-heading"><div><span class="eyebrow">PRODUCT CONTROL</span><h1>Inventory</h1><p>Know what you have, what is moving and what needs restocking.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Add product</button></div>
+          <div class="mini-summary"><div><span>Products tracked</span><b id="productCount">0</b></div><div><span>Total units in stock</span><b id="unitCount">0</b></div><div><span>Low-stock alerts</span><b id="lowCount">0</b></div></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="productSearch" placeholder="Search products..." aria-label="Search products"></div><select id="stockFilter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="healthy">Healthy stock</option></select></div>
+          <div class="panel table-panel"><div id="inventoryTable"></div></div>
+        </section>
+
+        <section id="page-expenses" class="page">
+          <div class="page-heading"><div><span class="eyebrow">COST CONTROL</span><h1>Expenses</h1><p>Capture everyday costs so your business picture stays realistic.</p></div><button class="btn btn-primary" id="addExpenseBtn">＋ Add expense</button></div>
+          <div class="mini-summary"><div><span>Total recorded expenses</span><b id="expenseTotal">₹0</b></div><div><span>Expense entries</span><b id="expenseCount">0</b></div><div><span>Top category</span><b id="topExpenseCategory">—</b></div></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="expenseSearch" placeholder="Search description or category..." aria-label="Search expenses"></div><select id="expenseFilter"><option value="all">All categories</option><option>Supplies</option><option>Rent</option><option>Utilities</option><option>Travel</option><option>Marketing</option><option>Salary</option><option>Other</option></select></div>
+          <div class="panel table-panel"><div id="expensesTable"></div></div>
+        </section>
+
+        <section id="page-invoices" class="page">
+          <div class="page-heading"><div><span class="eyebrow">CUSTOMER DOCUMENTS</span><h1>Invoices</h1><p>Create a clear invoice from an order and print or save it as PDF.</p></div></div>
+          <div class="invoice-layout"><article class="panel invoice-builder"><div class="panel-heading"><div><h3>Invoice details</h3><p>Choose an order to fill the invoice.</p></div></div><form id="invoiceForm" class="form-grid"><label class="full">Business name<input id="invBusiness" placeholder="Your business name" required></label><label class="full">Business address<input id="invAddress" placeholder="Business address (optional)"></label><label class="full">Select order<select id="invoiceOrder"><option value="">Choose an order</option></select></label><label>Invoice number<input id="invNumber" required></label><label>Invoice date<input id="invDate" type="date" required></label><label>Customer name<input id="invCustomer" required></label><label>Customer email / phone<input id="invContact" placeholder="Optional"></label><label>Item / service<input id="invItem" required></label><label>Amount (₹)<input id="invAmount" type="number" min="0" step="0.01" required></label><label>Tax (%)<input id="invTax" type="number" min="0" max="100" step="0.01" value="0"></label><label class="full">Notes<input id="invNotes" placeholder="Payment terms or thank-you note"></label><div class="full"><button class="btn btn-primary btn-wide" type="submit">Preview invoice →</button></div></form></article><article class="panel invoice-preview"><div class="panel-heading"><div><h3>Live preview</h3><p>Review before printing.</p></div><button id="printInvoice" class="btn btn-outline btn-small" disabled>Print / PDF</button></div><div id="invoicePaper" class="invoice-paper empty-preview"><div class="empty-icon">▤</div><b>Your invoice preview</b><p>Fill in the details to see your invoice here.</p></div></article></div>
+        </section>
+
+        <section id="page-reports" class="page">
+          <div class="page-heading"><div><span class="eyebrow">BUSINESS INSIGHTS</span><h1>Reports</h1><p>A simple summary of the records you have entered in BizPilot.</p></div><button id="exportReportBtn" class="btn btn-outline">↓ Export report</button></div>
+          <div class="report-grid"><article class="panel report-card"><span>Completed sales</span><b id="reportSales">₹0</b><small>Orders marked completed</small></article><article class="panel report-card"><span>Recorded expenses</span><b id="reportExpenses">₹0</b><small>All expense entries</small></article><article class="panel report-card"><span>Estimated operating result</span><b id="reportProfit">₹0</b><small>Sales minus recorded expenses</small></article></div>
+          <article class="panel report-insights"><div class="panel-heading"><div><h3>Business health checks</h3><p>Practical reminders based on your current records.</p></div></div><div id="healthChecks" class="health-list"></div></article>
+          <div class="disclaimer">These are operational summaries, not audited accounts, tax calculations or professional financial advice. Enter all relevant costs and verify figures independently.</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">BIZPILOT WORKSPACE</span><h2 id="modalTitle">Add record</h2></div><button id="closeModal" class="close-button" aria-label="Close">×</button></div>
+      <form id="recordForm" class="form-grid"></form>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
